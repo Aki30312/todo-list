@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Todo List</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="app-bg">
+    <div class="app">
+      <header class="topbar">
+        <h1>Todo List</h1>
+        <button id="newProjectBtn" class="btn">+ Project</button>
+      </header>
+
+      <main class="layout">
+        <aside class="projects">
+          <div class="panel-title">Projects</div>
+          <ul id="projectList" class="project-list"></ul>
+        </aside>
+
+        <section class="todos">
+          <div class="todos-head">
+            <h2 id="activeProjectTitle">Project</h2>
+            <button id="newTodoBtn" class="btn btn-primary">+ Todo</button>
+          </div>
+
+          <ul id="todoList" class="todo-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Project Modal -->
+    <dialog id="projectDialog" class="dialog">
+      <form method="dialog" id="projectForm" class="form">
+        <h3>New Project</h3>
+        <label>
+          Project name
+          <input id="projectName" type="text" required maxlength="30" />
+        </label>
+        <div class="form-actions">
+          <button value="cancel" class="btn">Cancel</button>
+          <button value="default" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Todo Modal -->
+    <dialog id="todoDialog" class="dialog">
+      <form method="dialog" id="todoForm" class="form">
+        <h3 id="todoDialogTitle">New Todo</h3>
+
+        <input type="hidden" id="todoId" />
+
+        <label>
+          Title
+          <input id="todoTitle" type="text" required maxlength="40" />
+        </label>
+
+        <label>
+          Description
+          <textarea id="todoDesc" rows="3" required maxlength="200"></textarea>
+        </label>
+
+        <label>
+          Due date
+          <input id="todoDate" type="date" required />
+        </label>
+
+        <label>
+          Priority
+          <select id="todoPriority" required>
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button value="cancel" class="btn">Cancel</button>
+          <button value="default" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
